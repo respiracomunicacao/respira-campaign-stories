@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/respira-logo.png.asset.json";
+import logo from "@/assets/respira-logo.png";
 import { cn } from "@/lib/utils";
 
 const SITE = "https://respiracomunicacao.com.br";
@@ -31,7 +31,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <a href={`${SITE}/`} aria-label="Respira Comunicação">
-          <img src={logo.url} alt="Respira agência de marketing" width={180} height={53} className="h-10 w-auto" />
+          <img src={logo} alt="Respira agência de marketing" width={180} height={53} className="h-10 w-auto" />
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (

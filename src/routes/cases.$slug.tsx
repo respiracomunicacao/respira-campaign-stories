@@ -204,20 +204,44 @@ function CasePage() {
             ))}
             <div className="mt-16">
               <p className="text-base font-bold uppercase tracking-widest text-primary-foreground">Repercussão na imprensa</p>
-              {c.pressPhotos.length > 0 && (
-                <div className="mt-6 grid grid-cols-3 gap-4">
-                  {c.pressPhotos.map((ph, i) => (
-                    <Reveal key={ph.src} delay={100 * i}>
-                      <MediaFigure item={ph} width={960} height={1280} tone="light" />
-                    </Reveal>
-                  ))}
+              <div className={c.pressVideo ? "mt-6 grid items-start gap-8 lg:grid-cols-12" : "mt-6"}>
+                {c.pressVideo && (
+                  <Reveal className="mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
+                    <figure>
+                      <div className="aspect-[9/16] overflow-hidden rounded-2xl bg-ink shadow-2xl ring-1 ring-primary-foreground/15">
+                        <video
+                          src={c.pressVideo.src}
+                          poster={c.pressVideo.poster}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          aria-label={c.pressVideo.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      {c.pressVideo.caption && (
+                        <figcaption className="mt-3 text-sm text-primary-foreground/70">{c.pressVideo.caption}</figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
+                )}
+                <div className={c.pressVideo ? "flex flex-col gap-6 lg:col-span-8" : "flex flex-col gap-6"}>
+                  {c.pressPhotos.length > 0 && (
+                    <div className="grid gap-4 sm:grid-cols-3">
+                      {c.pressPhotos.map((ph, i) => (
+                        <Reveal key={ph.src} delay={100 * i}>
+                          <MediaFigure item={ph} width={960} height={1280} tone="light" />
+                        </Reveal>
+                      ))}
+                    </div>
+                  )}
+                  <ul className="grid gap-4 md:grid-cols-3">
+                    {c.press.map((p) => (
+                      <li key={p} className="flex gap-3 rounded-2xl bg-white p-6 font-medium text-ink shadow-xl"><Newspaper className="h-5 w-5 shrink-0 text-accent" />{p}</li>
+                    ))}
+                  </ul>
                 </div>
-              )}
-              <ul className="mt-6 grid gap-4 md:grid-cols-3">
-                {c.press.map((p) => (
-                  <li key={p} className="flex gap-3 rounded-2xl bg-white p-6 font-medium text-ink shadow-xl"><Newspaper className="h-5 w-5 shrink-0 text-accent" />{p}</li>
-                ))}
-              </ul>
+              </div>
             </div>
           </div>
         </section>
