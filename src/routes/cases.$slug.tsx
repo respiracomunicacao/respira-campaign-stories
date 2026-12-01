@@ -179,7 +179,7 @@ function CasePage() {
                   {g.stats.map((s, i) => (
                     <Reveal key={s.label} delay={100 * i}>
                       <div className="h-full rounded-3xl bg-white p-8 shadow-xl">
-                        <p className="text-6xl font-bold text-ink">
+                        <p className="text-6xl font-bold text-accent">
                           {s.value === null ? "—" : <CountUp value={s.value} {...(s.suffix ? { suffix: s.suffix } : {})} />}
                         </p>
                         <p className="mt-3 text-lg font-medium text-ink/80">{s.label}</p>
