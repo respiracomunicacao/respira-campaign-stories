@@ -174,16 +174,16 @@ function CasePage() {
             </Reveal>
             {c.impact.map((g) => (
               <div key={g.group} className="mt-16">
-                <p className="text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">{g.group}</p>
+                <p className="text-base font-bold uppercase tracking-widest text-primary-foreground">{g.group}</p>
                 <div className="mt-6 grid gap-6 md:grid-cols-3">
                   {g.stats.map((s, i) => (
                     <Reveal key={s.label} delay={100 * i}>
-                      <div className="h-full rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-8">
-                        <p className="text-6xl font-bold text-accent">
+                      <div className="h-full rounded-3xl bg-white p-8 shadow-xl">
+                        <p className="text-6xl font-bold text-ink">
                           {s.value === null ? "—" : <CountUp value={s.value} {...(s.suffix ? { suffix: s.suffix } : {})} />}
                         </p>
-                        <p className="mt-3 text-primary-foreground/85">{s.label}</p>
-                        {s.note && <p className="mt-2 text-xs uppercase tracking-widest text-primary-foreground/50">{s.note}</p>}
+                        <p className="mt-3 text-lg font-medium text-ink/80">{s.label}</p>
+                        {s.note && <p className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent-foreground">{s.note}</p>}
                       </div>
                     </Reveal>
                   ))}
@@ -191,7 +191,7 @@ function CasePage() {
               </div>
             ))}
             <div className="mt-16">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">Repercussão na imprensa</p>
+              <p className="text-base font-bold uppercase tracking-widest text-primary-foreground">Repercussão na imprensa</p>
               {c.pressPhotos.length > 0 && (
                 <div className="mt-6 grid grid-cols-3 gap-4">
                   {c.pressPhotos.map((ph, i) => (
@@ -203,7 +203,7 @@ function CasePage() {
               )}
               <ul className="mt-6 grid gap-4 md:grid-cols-3">
                 {c.press.map((p) => (
-                  <li key={p} className="flex gap-3 rounded-2xl bg-primary-foreground/10 p-6"><Newspaper className="h-5 w-5 shrink-0 text-accent" />{p}</li>
+                  <li key={p} className="flex gap-3 rounded-2xl bg-white p-6 font-medium text-ink shadow-xl"><Newspaper className="h-5 w-5 shrink-0 text-accent" />{p}</li>
                 ))}
               </ul>
             </div>
