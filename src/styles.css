@@ -171,4 +171,6 @@
 .float-dot { animation: float-dot 5s ease-in-out infinite; }
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 .hero-zoom { animation: hero-zoom 8s ease-out both; }
+/* 16:9 box sized to cover the opening banner, like object-fit: cover on an iframe. */
+.video-cover { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100%, 177.78vh); height: max(100%, 56.25vw); border: 0; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .float-dot, .hero-zoom { animation: none; } }

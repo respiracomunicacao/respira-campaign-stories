@@ -61,6 +61,18 @@ function CasePage() {
       <main>
         <section className="relative flex min-h-screen items-end overflow-hidden">
           <img src={c.cover.src} alt={c.cover.alt} width={1920} height={1088} fetchPriority="high" className="hero-zoom absolute inset-0 h-full w-full object-cover" />
+          {c.heroVideoId && (
+            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              <iframe
+                className="video-cover"
+                src={`https://www.youtube-nocookie.com/embed/${c.heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${c.heroVideoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`}
+                title="Vídeo da campanha em loop, sem som"
+                tabIndex={-1}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          )}
           <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-ink/10" />
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40 text-ink-foreground">
             <Link to="/cases" className="mb-8 inline-flex items-center gap-2 text-sm text-ink-foreground/70 hover:text-accent">

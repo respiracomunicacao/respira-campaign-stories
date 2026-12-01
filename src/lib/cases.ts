@@ -35,6 +35,8 @@ export type CaseStudy = {
   pressPhotos: MediaItem[];
   /** YouTube video id; the video section shows only when set. */
   videoId?: string;
+  /** YouTube video id played muted and looping behind the opening banner. */
+  heroVideoId?: string;
 };
 
 export const cases: CaseStudy[] = [
@@ -53,6 +55,7 @@ export const cases: CaseStudy[] = [
     ],
     tags: ["Branding", "Endomarketing", "Evento", "Relações públicas", "Responsabilidade social", "Digital"],
     cover: { src: palestra, alt: "Palestra lotada em teatro com palestrante no palco" },
+    heroVideoId: "w-ilHAmbgJQ",
     challenge: {
       title: "Deslocar o olhar da ausência para a presença",
       body: [
