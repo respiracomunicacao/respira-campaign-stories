@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Newspaper } from "lucide-react";
-import { getCase } from "@/lib/cases";
+import { getCase, type MediaItem } from "@/lib/cases";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteHeader";
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { Dots } from "@/components/site/Dots";
@@ -42,6 +42,17 @@ function SectionLabel({ n, label }: { n: string; label: string }) {
   );
 }
 
+function MediaFigure({ item, width, height, tone = "dark" }: { item: MediaItem; width: number; height: number; tone?: "dark" | "light" }) {
+  return (
+    <figure className="group">
+      <div className="overflow-hidden rounded-2xl shadow-xl">
+        <img src={item.src} alt={item.alt} loading="lazy" width={width} height={height} style={{ aspectRatio: `${width}/${height}` }} className="w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      </div>
+      <figcaption className={tone === "dark" ? "mt-3 text-sm text-ink-foreground/60" : "mt-3 text-sm text-primary-foreground/70"}>{item.caption}</figcaption>
+    </figure>
+  );
+}
+
 function CasePage() {
   const c = Route.useLoaderData();
   return (
@@ -76,6 +87,40 @@ function CasePage() {
             {c.intro.map((p, i) => (
               <Reveal key={i} delay={100 * i}><p className="mt-8 text-lg text-muted-foreground">{p}</p></Reveal>
             ))}
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden bg-ink px-6 py-28 text-ink-foreground">
+          <Dots className="absolute -right-24 -top-10 h-96 w-96 opacity-10" />
+          <div className="relative mx-auto max-w-7xl">
+            <Reveal>
+              <p className="font-semibold uppercase tracking-[0.3em] text-accent">A campanha em peças</p>
+              <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">O conceito ganhando forma em cada ponto de contato.</h2>
+            </Reveal>
+            {c.videoId && (
+              <Reveal className="mt-14">
+                <div className="aspect-video overflow-hidden rounded-3xl shadow-2xl ring-1 ring-ink-foreground/10">
+                  <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${c.videoId}`} title="Vídeo da campanha" loading="lazy" allowFullScreen />
+                </div>
+              </Reveal>
+            )}
+            <div className="mt-14 grid items-center gap-6 md:grid-cols-12">
+              <Reveal className="md:col-span-7">
+                <MediaFigure item={c.pieces.keyVisual} width={1601} height={839} />
+              </Reveal>
+              <div className="grid grid-cols-2 gap-6 md:col-span-5">
+                {c.pieces.stories.map((st, i) => (
+                  <Reveal key={st.src} delay={120 * (i + 1)}>
+                    <MediaFigure item={st} width={744} height={1318} />
+                  </Reveal>
+                ))}
+              </div>
+              {c.pieces.banner && (
+                <Reveal className="md:col-span-12">
+                  <MediaFigure item={c.pieces.banner} width={1601} height={406} />
+                </Reveal>
+              )}
+            </div>
           </div>
         </section>
 
@@ -118,13 +163,6 @@ function CasePage() {
           </div>
         </section>
 
-        {c.videoId && (
-          <section className="px-6 pb-28">
-            <div className="mx-auto aspect-video max-w-5xl overflow-hidden rounded-3xl">
-              <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${c.videoId}`} title="Vídeo da campanha" loading="lazy" allowFullScreen />
-            </div>
-          </section>
-        )}
 
         <section className="bg-primary px-6 py-28 text-primary-foreground">
           <div className="mx-auto max-w-7xl">
@@ -154,6 +192,15 @@ function CasePage() {
             ))}
             <div className="mt-16">
               <p className="text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">Repercussão na imprensa</p>
+              {c.pressPhotos.length > 0 && (
+                <div className="mt-6 grid grid-cols-3 gap-4">
+                  {c.pressPhotos.map((ph, i) => (
+                    <Reveal key={ph.src} delay={100 * i}>
+                      <MediaFigure item={ph} width={960} height={1280} tone="light" />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
               <ul className="mt-6 grid gap-4 md:grid-cols-3">
                 {c.press.map((p) => (
                   <li key={p} className="flex gap-3 rounded-2xl bg-primary-foreground/10 p-6"><Newspaper className="h-5 w-5 shrink-0 text-accent" />{p}</li>
@@ -165,17 +212,7 @@ function CasePage() {
 
         <section className="px-6 py-28">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-4 md:grid-cols-4">
-              {c.gallery.map((g, i) => (
-                <Reveal key={g.caption} delay={80 * i}>
-                  <figure className="group overflow-hidden rounded-2xl">
-                    <img src={g.src} alt={g.alt} loading="lazy" width={1280} height={960} className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <figcaption className="mt-2 text-sm text-muted-foreground">{g.caption}</figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
-            <div className="mx-auto mt-28 max-w-4xl">
+            <div className="mx-auto max-w-4xl">
               <Reveal>
                 <SectionLabel n="04" label="Em capítulos" />
                 <h2 className="mt-6 text-4xl font-bold text-primary">{c.chapters.title}</h2>

@@ -2,9 +2,17 @@ import palestra from "@/assets/legado-palestra.jpg";
 import lancamento from "@/assets/legado-lancamento.jpg";
 import alimentos from "@/assets/legado-alimentos.jpg";
 import anjos from "@/assets/legado-pequenos-anjos.jpg";
+import capaSympla from "@/assets/legado-capa-sympla.png.asset.json";
+import capaForms from "@/assets/legado-capa-forms.png.asset.json";
+import story2 from "@/assets/legado-story-2.png.asset.json";
+import story5 from "@/assets/legado-story-5.png.asset.json";
+import rbs1 from "@/assets/legado-rbs-1.jpg.asset.json";
+import rbs2 from "@/assets/legado-rbs-2.jpg.asset.json";
+import rbs3 from "@/assets/legado-rbs-3.jpg.asset.json";
 
 export type CaseStat = { value: number | null; prefix?: string; suffix?: string; label: string; note?: string };
 export type CaseBlock = { kicker: string; title: string; body: string[]; image?: { src: string; alt: string } };
+export type MediaItem = { src: string; alt: string; caption: string };
 export type CaseStudy = {
   slug: string;
   client: string;
@@ -22,7 +30,9 @@ export type CaseStudy = {
   impact: { group: string; stats: CaseStat[] }[];
   press: string[];
   chapters: { title: string; body: string[]; closing: string };
-  gallery: { src: string; alt: string; caption: string }[];
+  /** Campaign pieces: one wide key visual, vertical stories and a wide banner. */
+  pieces: { keyVisual: MediaItem; stories: MediaItem[]; banner?: MediaItem };
+  pressPhotos: MediaItem[];
   /** YouTube video id; the video section shows only when set. */
   videoId?: string;
 };
@@ -127,11 +137,18 @@ export const cases: CaseStudy[] = [
       closing:
         "Porque marcas também constroem legado quando conseguem transformar posicionamento em experiência, experiência em relacionamento e relacionamento em impacto.",
     },
-    gallery: [
-      { src: palestra, alt: "Palestra no teatro", caption: "Palestra “Legado: o que permanece de nós”" },
-      { src: lancamento, alt: "Lançamento interno", caption: "Lançamento interno na CACIS" },
-      { src: anjos, alt: "Projeto Pequenos Anjos", caption: "Projeto Pequenos Anjos" },
-      { src: alimentos, alt: "Alimentos arrecadados", caption: "Ingresso Solidário" },
+    pieces: {
+      keyVisual: { src: capaSympla.url, alt: "Peça da palestra com Lúcia Helena Galvão", caption: "Key visual da palestra · venda de ingressos" },
+      stories: [
+        { src: story2.url, alt: "Story anunciando a palestra em Santa Cruz do Sul", caption: "Stories · convite" },
+        { src: story5.url, alt: "Story da campanha Legado", caption: "Stories · mobilização" },
+      ],
+      banner: { src: capaForms.url, alt: "Capa do formulário de inscrição da palestra", caption: "Capa do formulário de inscrição" },
+    },
+    pressPhotos: [
+      { src: rbs1.url, alt: "Equipe no estúdio do Jornal do Almoço", caption: "Estúdio do Jornal do Almoço" },
+      { src: rbs2.url, alt: "Entrevista ao vivo na RBS TV", caption: "Entrevista ao vivo" },
+      { src: rbs3.url, alt: "Bastidores da entrevista na RBS TV", caption: "Bastidores" },
     ],
   },
 ];
