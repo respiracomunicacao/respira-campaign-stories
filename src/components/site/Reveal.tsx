@@ -62,10 +62,11 @@ export function CountUp({ value, suffix = "", prefix = "" }: { value: number; su
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, value]);
+  const formatted = (inView ? n : value).toLocaleString("pt-BR");
   return (
     <span ref={ref}>
       {prefix}
-      {inView ? n : value}
+      {formatted}
       {suffix}
     </span>
   );
