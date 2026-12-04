@@ -2,7 +2,6 @@ import palestraReal from "@/assets/legado-palestra-real.jpg";
 import luciaPalco from "@/assets/legado-lucia-palco.jpg";
 import doacaoAsan from "@/assets/legado-doacao-asan.jpg";
 import doacaoCopame from "@/assets/legado-doacao-copame.jpg";
-import anjos from "@/assets/legado-pequenos-anjos.jpg";
 import capaSympla from "@/assets/legado-capa-sympla.png";
 import capaForms from "@/assets/legado-capa-forms.png";
 import story2 from "@/assets/legado-story-2.png";
@@ -141,10 +140,11 @@ export const cases: CaseStudy[] = [
           "A iniciativa acolhe pessoas que enfrentam perdas gestacionais, neonatais ou infantis, assumindo integralmente os custos dos serviços funerários contemplados pelo projeto.",
           "Sua apresentação materializou a essência da campanha e mobilizou a comunidade para que essa iniciativa chegasse a quem pudesse necessitar de acolhimento.",
         ],
-        image: {
-          src: anjos,
-          alt: "Identidade visual do Projeto Pequenos Anjos — Um legado de Liria Thomas Diersmann e Werno Diersmann, Grupo Diersmann",
-          aspect: "square",
+        video: {
+          title: "VT Pequenos Anjos — Grupo Diersmann",
+          youtubeId: "wyljjYuJmfo",
+          aspect: "video",
+          caption: "VT institucional do Projeto Pequenos Anjos · Grupo Diersmann",
         },
       },
       {
